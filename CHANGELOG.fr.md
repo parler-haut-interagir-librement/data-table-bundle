@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=415a3c018e9dad431701a4de30878cbcd9592e28e1b808f3da41bac0c342da31 -->
+<!-- phil-dev source-sha256=1943fd2183cf2f7e7a9d8ea922dbf84ea99014d15aa8d3b64f4de7540ae70cb0 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,27 @@
 Tous les changements notables de `phil/data-table-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.6-alpha - 2026-12-16
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/settings-bundle` 0.3, la version mineure qu'ouvre sa branche
+  principale, en plus de la 0.2.
+- Les dépendances de développement prennent `phil/data-table-export` 0.2, la version mineure publiée le 2026-12-15, et
+  aucune plus ancienne.
+
+### Sécurité
+
+- Exige `symfony/http-foundation`, `symfony/http-kernel`, `symfony/routing` et `symfony/validator` en 8.2.2 et
+  `symfony/ux-live-component` en 3.9.1 : les versions de sécurité de Symfony et de Symfony UX du 2026-12-16 corrigent
+  les avis sur les versions antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/http-foundation`
+  `CVE-2026-149603` (élevé), `CVE-2026-149628` (élevé), `CVE-2026-151726` (élevé), `CVE-2026-149601`, `CVE-2026-149602`,
+  `CVE-2026-149622`, `CVE-2026-151222` et `CVE-2026-150267` ; `symfony/http-kernel` `CVE-2026-149617` (élevé),
+  `CVE-2026-149618`, `CVE-2026-149623`, `CVE-2026-149630`, `CVE-2026-149636`, `CVE-2026-149646`, `CVE-2026-150097` et
+  `CVE-2026-151743` ; `symfony/routing` `CVE-2026-149619`, `CVE-2026-149620` et `CVE-2026-149621` ;
+  `symfony/ux-live-component` `CVE-2026-152708`, `CVE-2026-152709`, `CVE-2026-152722`, `CVE-2026-152727`,
+  `CVE-2026-152733`, `CVE-2026-152734` et `CVE-2026-153407` ; `symfony/validator` `CVE-2026-151738` (élevé).
 
 ## 0.1.5-alpha - 2026-12-11
 
