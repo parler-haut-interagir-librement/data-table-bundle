@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=1943fd2183cf2f7e7a9d8ea922dbf84ea99014d15aa8d3b64f4de7540ae70cb0 -->
+<!-- phil-dev source-sha256=32b7f380dbb39b45fea6e6a359725ae2b7cbdc2e41cdef8f1b98740e217beb66 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,39 @@
 Tous les changements notables de `phil/data-table-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-18
+
+### Ajouté
+
+- `Column::enum()`, `Filter::enum()` et `Choices::of()` prennent une fermeture `choiceLabel`, qui donne la clé de
+  traduction de chaque cas d'une enum à valeurs au lieu de son nom.
+
+### Modifié
+
+- Un tri est dans le `\SortDirection` de PHP, `Ascending` ou `Descending`, déclaré sur PHP 8.5 par
+  `symfony/polyfill-php86`, désormais exigé : `Sort::$direction` et `TableBuilder::sortBy()` le prennent, et
+  `DoctrineDataSource` le donne à `addOrderBy()` comme le demande l'ORM 3.7 de Doctrine, au lieu de `'ASC'` ou `'DESC'`,
+  que l'ORM 4.0 refuse. Remplacez `SortDirection::Asc` par `\SortDirection::Ascending` et `SortDirection::Desc` par
+  `\SortDirection::Descending`.
+- Les dépendances de développement prennent `phil/ux-kit-bundle`, le nouveau nom de `phil/ux-kit`, que les suggestions
+  nomment aussi.
+
+### Retiré
+
+- `Application\Query\SortDirection`, remplacée par le `\SortDirection` de PHP.
+
+### Sécurité
+
+- Exige `symfony/ux-twig-component` en 3.9.1 : la version de sécurité de Symfony UX du 2026-12-16 l'associe au
+  `symfony/ux-live-component` corrigé, qui l'exige, et les versions antérieures ne sont plus acceptées.
+  `symfony/ux-twig-component` n'a pas d'avis propre ; les avis de `symfony/ux-live-component` qu'il accompagne :
+  `CVE-2026-152708`, `CVE-2026-152709`, `CVE-2026-152722`, `CVE-2026-152727`, `CVE-2026-152733`, `CVE-2026-152734` et
+  `CVE-2026-153407`.
+- Refuse `symfony/security-core` avant la 8.2.2 quand il est installé : le paquet s'en sert à l'exécution quand
+  l'application l'a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions
+  antérieures, qui ne sont plus acceptées. Les avis corrigés : `symfony/security-core` `CVE-2026-149612`,
+  `CVE-2026-151742` et `CVE-2026-149627`.
 
 ## 0.1.6-alpha - 2026-12-16
 
