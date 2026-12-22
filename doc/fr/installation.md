@@ -1,9 +1,9 @@
-<!-- phil-dev source-sha256=6671eeb8aa9e40389bfbf181d66628faef86ce390069aa33e19aa49603ec31c9 -->
+<!-- phil-dev source-sha256=42c5eae80fc3ca747d135fed91844067bdc46b307d6bf4529a951183ed984321 -->
 # Installation
 
 ## Prérequis
 
-PHP 8.5, Symfony 8.2.2, Twig 3.29 et Live Component de Symfony UX 3.9.1. La protection CSRF de FrameworkBundle reste
+PHP 8.5, Symfony 8.2.2, Twig 3.32.1 et Live Component de Symfony UX 3.9.1. La protection CSRF de FrameworkBundle reste
 activée : sinon, le conteneur s'arrête avec un message qui le dit. Le bundle ajoute son jeton à ceux qui sont sans
 état : il n'a donc pas besoin de session.
 
@@ -42,8 +42,7 @@ de Symfony UX ; rien n'est rendu depuis `vendor/` :
 php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
-La recette a le nom, les props et les blocs de celle du kit Shadcn : un site sous Tailwind l'installe donc depuis le kit
-Shadcn. Les gabarits l'appellent par `phil_data_table_kit('Button')`, sous le sous-répertoire des composants de la
+Les gabarits l'appellent par `phil_data_table_kit('Button')`, sous le sous-répertoire des composants de la
 configuration `ux_toolkit` ; dans un environnement où le Toolkit n'est pas activé, comme l'est souvent la production,
 répétez-le dans `kit_subdirectory`.
 

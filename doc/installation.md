@@ -2,7 +2,7 @@
 
 ## Requirements
 
-PHP 8.5, Symfony 8.2.2, Twig 3.29 and Symfony UX Live Component 3.9.1. FrameworkBundle's CSRF protection stays on: the
+PHP 8.5, Symfony 8.2.2, Twig 3.32.1 and Symfony UX Live Component 3.9.1. FrameworkBundle's CSRF protection stays on: the
 container stops with a message saying so otherwise. The bundle adds its token to the stateless ones, so it needs no session.
 
 ```php
@@ -40,8 +40,7 @@ UX Toolkit; nothing is rendered from `vendor/`:
 php bin/console ux:install button --kit=github.com/parler-haut-interagir-librement/ux-kit-bundle
 ```
 
-The recipe has the name, props and blocks of the Shadcn kit's, so a site on Tailwind installs it from the Shadcn kit
-instead. The templates call it through `phil_data_table_kit('Button')`, under the components subdirectory of the
+The templates call it through `phil_data_table_kit('Button')`, under the components subdirectory of the
 `ux_toolkit` configuration; in an environment where the Toolkit is not enabled, as production often is, repeat it in
 `kit_subdirectory`.
 

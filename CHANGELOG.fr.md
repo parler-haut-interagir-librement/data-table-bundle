@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=32b7f380dbb39b45fea6e6a359725ae2b7cbdc2e41cdef8f1b98740e217beb66 -->
+<!-- phil-dev source-sha256=539c85169c8cb548ca9cdd62b60e2bd8bdf4d0a5988ec1b5fbd128920cb8ad78 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,25 @@
 Tous les changements notables de `phil/data-table-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2026-12-22
+
+### Modifié
+
+- Les dépendances de développement prennent `phil/settings-bundle` 0.4, la version mineure publiée le 2026-12-18, et
+  aucune plus ancienne.
+- Le bouton d'une action destructrice, et celui qui la confirme, prennent la variante `danger` du nouveau Button de
+  `phil/ux-kit-bundle`, qui remplace `destructive` ; les autres confirmations prennent `primary`, qui remplace `default`.
+- `DoctrineDataSource::fetch()` lit ses entités pour l'affichage seulement : un changement fait à l'une d'elles n'est
+  pas enregistré. Les lignes qu'une action reçoit, par `find()`, se modifient comme avant.
+- Un test tient une page de `DoctrineDataSource` à son nombre de requêtes, afin qu'aucune requête ne s'ajoute pour
+  chaque ligne. Les dépendances de développement prennent `phil/dev-tools`, dont `QueryBudget` les compte.
+
+### Sécurité
+
+- Exige `twig/twig` 3.32.1 : la version de sécurité de Twig du 2026-12-21 corrige les avis sur les versions antérieures,
+  qui ne sont plus acceptées. Les avis corrigés : `CVE-2026-156287` (élevé), `CVE-2026-156288`, `CVE-2026-156285` et
+  `CVE-2026-156286`.
 
 ## 0.2.0-alpha - 2026-12-18
 

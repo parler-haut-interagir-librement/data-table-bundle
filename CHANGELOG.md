@@ -6,6 +6,25 @@ All notable changes to `phil/data-table-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.1-alpha - 2026-12-22
+
+### Changed
+
+- The development requirements take `phil/settings-bundle` 0.4, the minor version published on 2026-12-18, and no
+  earlier one.
+- The button of a destructive action, and the one that confirms it, take the `danger` variant of the new Button of
+  `phil/ux-kit-bundle`, which replaces `destructive`; the other confirmations take `primary`, which replaces `default`.
+- `DoctrineDataSource::fetch()` reads its entities for display only: a change made to one of them is not stored. The
+  rows an action receives, by `find()`, are changed as before.
+- A test holds a page of `DoctrineDataSource` to its number of queries, so that no query is added for each row. The
+  development requirements take `phil/dev-tools`, whose `QueryBudget` counts them.
+
+### Security
+
+- Requires `twig/twig` 3.32.1: the security release of Twig of 2026-12-21 fixes the advisories on the earlier versions,
+  which are no longer accepted. The advisories fixed: `CVE-2026-156287` (high), `CVE-2026-156288`, `CVE-2026-156285` and
+  `CVE-2026-156286`.
+
 ## 0.2.0-alpha - 2026-12-18
 
 ### Added
