@@ -6,6 +6,39 @@ All notable changes to `phil/data-table-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.3.0-alpha - 2026-12-26
+
+### Changed
+
+- **Break.** The bundle requires `phil/ux-kit-bundle` 0.11, whose bundle is to be registered, and names the recipes with
+  its `phil_ux_kit()`. The option `phil_data_table.kit_subdirectory`, the class `KitComponents` and
+  `phil_data_table_kit()` are gone: write `phil_ux_kit.components.subdirectory` in place of the option, and
+  `phil_ux_kit()` in place of `phil_data_table_kit()` in a template that replaces one of the bundle.
+- The recipes the templates call are declared in `composer.json`: the kit logs those the application has not installed,
+  with the commands that install them.
+- The development requirements name `phil/bench`, which runs the benchmarks.
+
+### Fixed
+
+- With `phil_data_table.access` left to `null`, the voters of Symfony Security are asked, whatever the order the bundles
+  are registered in: every attribute was refused, even with SecurityBundle. After the upgrade, the actions and the
+  editable columns that name an attribute appear for those the voters grant it to; no option is to change.
+- A selected row has an edge at 3:1, as in `phil/ux-css`, which stays where the system forces its colours: its fill
+  alone stood too close to the page to say the selection (WCAG 1.4.11).
+- The stylesheet read six tokens `phil/ux-css` does not declare, and so kept their light fallback in a dark page, where a
+  selected row was light under a light text. It reads the declared ones: `--phil-color-brand-fill-quiet` and
+  `--phil-color-brand-on-quiet` for a selected row, `--phil-color-neutral-border-loud`, `--phil-color-surface-raised`,
+  `--phil-color-danger-on-quiet`, `--phil-space-sm` and `--phil-space-md`. An application that gave a value to
+  `--phil-color-accent-soft`, `--phil-color-border-strong`, `--phil-color-surface-muted`, `--phil-color-danger`,
+  `--phil-space-s` or `--phil-space-m` for this table gives it to these.
+- The browser test measures the selected row in one script: the covers of its page, still loading between two, moved the
+  cells and made it fail at times.
+
+### Security
+
+- Refuses `phil/data-table-export` before 0.2.1-alpha, its latest security release, when installed; earlier versions are
+  no longer accepted.
+
 ## 0.2.1-alpha - 2026-12-22
 
 ### Changed

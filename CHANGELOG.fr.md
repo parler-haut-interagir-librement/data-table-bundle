@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=539c85169c8cb548ca9cdd62b60e2bd8bdf4d0a5988ec1b5fbd128920cb8ad78 -->
+<!-- phil-dev source-sha256=c29dc468badb38db1ef77a88a89d0768696e886f7075b21bbff11f823174f674 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,41 @@
 Tous les changements notables de `phil/data-table-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.3.0-alpha - 2026-12-26
+
+### Modifié
+
+- **Rupture.** Le bundle exige `phil/ux-kit-bundle` 0.11, dont le bundle est à enregistrer, et nomme les recettes par
+  son `phil_ux_kit()`. L'option `phil_data_table.kit_subdirectory`, la classe `KitComponents` et
+  `phil_data_table_kit()` disparaissent : écrivez `phil_ux_kit.components.subdirectory` à la place de l'option, et
+  `phil_ux_kit()` à la place de `phil_data_table_kit()` dans un gabarit qui remplace l'un de ceux du bundle.
+- Les recettes qu'appellent les gabarits sont déclarées dans `composer.json` : le kit journalise celles que
+  l'application n'a pas installées, avec les commandes qui les installent.
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Corrigé
+
+- Avec `phil_data_table.access` laissé à `null`, les *voters* de Symfony Security sont consultés, quel que soit l'ordre
+  d'enregistrement des bundles : chaque attribut était refusé, même avec SecurityBundle. Après la mise à niveau, les
+  actions et les colonnes modifiables qui nomment un attribut apparaissent à ceux à qui les *voters* l'accordent ;
+  aucune option n'est à changer.
+- Une ligne sélectionnée a un bord à 3:1, comme dans `phil/ux-css`, qui reste là où le système force ses couleurs : son
+  fond seul était trop proche de la page pour dire la sélection (WCAG 1.4.11).
+- La feuille de style lisait six jetons que `phil/ux-css` ne déclare pas, et gardait donc leur repli clair dans une page
+  sombre, où une ligne sélectionnée était claire sous un texte clair. Elle lit ceux qui sont déclarés :
+  `--phil-color-brand-fill-quiet` et `--phil-color-brand-on-quiet` pour une ligne sélectionnée,
+  `--phil-color-neutral-border-loud`, `--phil-color-surface-raised`, `--phil-color-danger-on-quiet`, `--phil-space-sm` et
+  `--phil-space-md`. Une application qui donnait une valeur à `--phil-color-accent-soft`, `--phil-color-border-strong`,
+  `--phil-color-surface-muted`, `--phil-color-danger`, `--phil-space-s` ou `--phil-space-m` pour ce tableau la donne à
+  ceux-ci.
+- Le test navigateur mesure la ligne sélectionnée dans un seul script : les couvertures de sa page, encore en chargement
+  entre deux, déplaçaient les cellules et le faisaient échouer par moments.
+
+### Sécurité
+
+- Refuse `phil/data-table-export` avant la 0.2.1-alpha, sa dernière version de sécurité, quand il est installé ; les
+  versions antérieures ne sont plus acceptées.
 
 ## 0.2.1-alpha - 2026-12-22
 

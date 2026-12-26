@@ -23,6 +23,7 @@
         "php": ">=8.5",
         "ext-intl": "*",
         "ext-mbstring": "*",
+        "phil/ux-kit-bundle": "^0.11@dev",
         "psr/container": "^2.0",
         "psr/log": "^3.0",
         "symfony/config": "^8.2",
@@ -44,10 +45,10 @@
         "ext-dom": "*",
         "doctrine/dbal": "^4.6",
         "doctrine/orm": "^3.8",
-        "phil/data-table-export": "^0.2@dev",
+        "phil/bench": "^0.1@dev",
+        "phil/data-table-export": "^0.2.1@dev",
         "phil/dev-tools": "^0.9@alpha",
         "phil/settings-bundle": "^0.4@dev",
-        "phil/ux-kit-bundle": ">=0.5.0-alpha <1.0",
         "php-webdriver/webdriver": "^1.16",
         "phpunit/phpunit": "^13.4",
         "symfony/asset-mapper": "^8.2",
@@ -59,19 +60,20 @@
         "symfony/event-dispatcher": "^8.2",
         "symfony/framework-bundle": "^8.2",
         "symfony/panther": "^2.4",
+        "symfony/security-bundle": "^8.2.2",
         "symfony/security-core": "^8.2.2",
         "symfony/stimulus-bundle": "^3.9",
         "symfony/twig-bundle": "^8.2",
         "symfony/yaml": "^8.2"
     },
     "conflict": {
+        "phil/data-table-export": "<0.2.1",
         "symfony/security-core": "<8.2.2"
     },
     "suggest": {
         "doctrine/orm": "For DoctrineDataSource, a table read from a QueryBuilder",
         "phil/data-table-export": "For the export of a table, filtered and sorted, as CSV or XLSX",
         "phil/settings-bundle": "For the column visibility and the page size each user chooses, kept among their settings",
-        "phil/ux-kit-bundle": "For the Button recipe the templates draw, and the tokens the stylesheet reads, through the Symfony UX Toolkit",
         "symfony/asset-mapper": "For the stylesheet and the Stimulus controller without a build step",
         "symfony/security-core": "For the voter attributes of the actions and of the editable columns"
     },
@@ -89,7 +91,12 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.2.x-dev"
+            "dev-main": "0.3.x-dev"
+        },
+        "phil-ux-kit": {
+            "recipes": [
+                "button"
+            ]
         }
     }
 }

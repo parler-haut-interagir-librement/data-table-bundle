@@ -18,7 +18,6 @@ use Phil\DataTableBundle\Application\Tables;
 use Phil\DataTableBundle\Application\View\TableViews;
 use Phil\DataTableBundle\Infrastructure\DependencyInjection\CsrfProtectionPass;
 use Phil\DataTableBundle\Infrastructure\DependencyInjection\DataTablesPass;
-use Phil\DataTableBundle\Infrastructure\DependencyInjection\KitSubdirectoryPass;
 use Phil\DataTableBundle\Infrastructure\Export\TableExports;
 use Phil\DataTableBundle\Infrastructure\Http\TableController;
 use Phil\DataTableBundle\Infrastructure\Http\TableExportController;
@@ -28,7 +27,6 @@ use Phil\DataTableBundle\Infrastructure\Settings\SettingsTablePreferences;
 use Phil\DataTableBundle\Infrastructure\Twig\CellBlocks;
 use Phil\DataTableBundle\Infrastructure\Twig\Components\TableComponent;
 use Phil\DataTableBundle\Infrastructure\Twig\DataTableExtension;
-use Phil\DataTableBundle\Infrastructure\Twig\KitComponents;
 use Phil\DataTableBundle\PhilDataTableBundle;
 use Phil\DataTableExport\ExportWriters;
 use Phil\SettingsBundle\Application\Contract\CurrentUser;
@@ -36,6 +34,7 @@ use Phil\SettingsBundle\Application\Settings;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Symfony\Bundle\SecurityBundle\SecurityBundle;
 use Symfony\Component\DependencyInjection\Argument\AbstractArgument;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Extension\Extension;
@@ -74,7 +73,7 @@ final class PhilDataTableBundleTest extends TestCase
             ExportRows::class => [StateResolver::class, RowValues::class, 'translator'],
             TableExports::class => [ExportWriters::class, 'router', TableAccess::class],
             TableExportController::class => [Tables::class, TableGuard::class, ExportRows::class, TableExports::class, 'twig', 'translator'],
-            DataTableExtension::class => [KitComponents::class, CellBlocks::class],
+            DataTableExtension::class => [CellBlocks::class],
         ];
 
         foreach ($names as $service => $arguments) {
@@ -84,10 +83,8 @@ final class PhilDataTableBundleTest extends TestCase
         self::assertSame([PropertyAccess::class, 'createPropertyAccessor'], $container->getDefinition('phil_data_table.property_accessor')->getFactory());
         self::assertSame([ExportWriters::class, 'defaults'], $container->getDefinition(ExportWriters::class)->getFactory());
         self::assertTrue($container->getDefinition(TableExportController::class)->isPublic());
-        self::assertSame([null], $container->getDefinition(KitComponents::class)->getArguments());
         self::assertTrue($container->getDefinition(DataTableExtension::class)->hasTag('twig.attribute_extension'));
         self::assertTrue($container->getDefinition(DataTableExtension::class)->hasTag('twig.runtime'));
-        self::assertSame(['ui'], $this->load(['kit_subdirectory' => 'ui'])->getDefinition(KitComponents::class)->getArguments());
         self::assertSame([[]], $container->getDefinition(CellBlocks::class)->getArguments());
         self::assertSame([['method' => 'reset']], $container->getDefinition(CellBlocks::class)->getTag('kernel.reset'));
         self::assertSame([['cells/theme.html.twig', 'cells/more.html.twig']], $this->load(['cell_themes' => ['cells/theme.html.twig', 'cells/more.html.twig']])->getDefinition(CellBlocks::class)->getArguments());
@@ -147,7 +144,6 @@ final class PhilDataTableBundleTest extends TestCase
         $passes = $container->getCompilerPassConfig()->getBeforeOptimizationPasses();
         self::assertTrue(array_any($passes, static fn (object $pass): bool => $pass instanceof CsrfProtectionPass));
         self::assertTrue(array_any($passes, static fn (object $pass): bool => $pass instanceof DataTablesPass));
-        self::assertTrue(array_any($passes, static fn (object $pass): bool => $pass instanceof KitSubdirectoryPass));
     }
 
     /**
@@ -164,7 +160,7 @@ final class PhilDataTableBundleTest extends TestCase
      */
     private function load(array $config, array $extensions = [], bool $prepended = false): ContainerBuilder
     {
-        $container = new ContainerBuilder(new ParameterBag(['kernel.environment' => 'test', 'kernel.build_dir' => sys_get_temp_dir(), 'kernel.debug' => false, 'kernel.bundles' => [], 'kernel.bundles_metadata' => [], 'kernel.project_dir' => sys_get_temp_dir()]));
+        $container = new ContainerBuilder(new ParameterBag(['kernel.environment' => 'test', 'kernel.build_dir' => sys_get_temp_dir(), 'kernel.debug' => false, 'kernel.bundles' => \in_array('security', $extensions, true) ? ['SecurityBundle' => SecurityBundle::class] : [], 'kernel.bundles_metadata' => [], 'kernel.project_dir' => sys_get_temp_dir()]));
 
         foreach ($extensions as $alias) {
             $container->registerExtension(new class($alias) extends Extension {
